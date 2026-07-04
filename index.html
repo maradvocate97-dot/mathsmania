@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kerbside Scholars — Online Tutoring, South Africa</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+
+  :root{
+
+    --ink:#1D2440;
+
+    --ink-soft:#4A5578;
+
+    --paper:#EFF2ED;
+
+    --paper-raise:#FFFFFF;
+
+    --gold:#E7A93C;
+
+    --coral:#E15A45;
+
+    --mint:#6F9C82;
+
+    --line: rgba(29,36,64,0.14);
+
+  }
+
+  *{box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+
+    margin:0;
+
+    background:var(--paper);
+
+    color:var(--ink);
+
+    font-family:'Work Sans', sans-serif;
+
+    font-size:16px;
+
+    line-height:1.55;
+
+  }
+
+  h1,h2,h3{
+
+    font-family:'Fraunces', serif;
+
+    font-weight:600;
+
+    margin:0 0 .4em;
+
+    letter-spacing:-0.01em;
+
+  }
+
+  .eyebrow{
+
+    font-family:'IBM Plex Mono', monospace;
+
+    font-size:0.72rem;
+
+    letter-spacing:0.14em;
+
+    text-transform:uppercase;
+
+    color:var(--coral);
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:.5em;
+
+    margin-bottom:.9em;
+
+  }
+
+  .eyebrow::before{
+
+    content:"";
+
+    width:18px;height:2px;
+
+    background:var(--coral);
+
+    display:inline-block;
+
+  }
+
+  a{color:inherit;}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+
+  @media(max-width:640px){.wrap{padding:0 20px;}}
+
+
+
+  /* NAV */
+
+  header{
+
+    position:sticky;top:0;z-index:50;
+
+    background:rgba(239,242,237,0.92);
+
+    backdrop-filter:blur(8px);
+
+    border-bottom:1px solid var(--line);
+
+  }
+
+  nav.wrap{
+
+    display:flex;align-items:center;justify-content:space-between;
+
+    height:76px;
+
+  }
+
+  .logo{
+
+    font-family:'Fraunces', serif;
+
+    font-weight:700;
+
+    font-size:1.3rem;
+
+    text-decoration:none;
+
+    display:flex;align-items:center;gap:.5em;
+
+  }
+
+  .logo-mark{
+
+    width:30px;height:30px;border-radius:50%;
+
+    background:var(--ink);
+
+    color:var(--paper);
+
+    display:flex;align-items:center;justify-content:center;
+
+    font-family:'IBM Plex Mono',monospace;
+
+    font-size:0.85rem;
+
+    transform:rotate(-6deg);
+
+  }
+
+  .nav-links{display:flex;gap:34px;list-style:none;margin:0;padding:0;font-size:0.94rem;}
+
+  .nav-links a{text-decoration:none;position:relative;padding:4px 0;}
+
+  .nav-links a::after{
+
+    content:"";position:absolute;left:0;bottom:0;height:2px;width:0;
+
+    background:var(--coral);transition:width .2s ease;
+
+  }
+
+  .nav-links a:hover::after{width:100%;}
+
+  .nav-cta{
+
+    font-family:'Work Sans',sans-serif;
+
+    font-weight:600;font-size:0.88rem;
+
+    background:var(--ink);color:var(--paper);
+
+    padding:11px 22px;border-radius:100px;
+
+    text-decoration:none;white-space:nowrap;
+
+  }
+
+  .burger{display:none;background:none;border:0;cursor:pointer;}
+
+  @media(max-width:860px){
+
+    .nav-links{display:none;}
+
+    .burger{display:block;}
+
+  }
+
+
+
+  /* HERO */
+
+  .hero{
+
+    padding:88px 0 60px;
+
+    display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center;
+
+  }
+
+  @media(max-width:900px){.hero{grid-template-columns:1fr;padding:56px 0 40px;}}
+
+  .hero h1{font-size:clamp(2.4rem,4.4vw,3.6rem);line-height:1.05;}
+
+  .hero h1 em{font-style:normal;color:var(--coral);}
+
+  .hero p.lede{font-size:1.1rem;color:var(--ink-soft);max-width:46ch;margin-bottom:2em;}
+
+  .btn-row{display:flex;gap:16px;flex-wrap:wrap;align-items:center;}
+
+  .btn-primary{
+
+    background:var(--coral);color:#fff;text-decoration:none;
+
+    padding:15px 28px;border-radius:100px;font-weight:600;font-size:0.96rem;
+
+    box-shadow:0 6px 0 0 #b8402f;
+
+    transition:transform .12s ease;
+
+    display:inline-block;
+
+  }
+
+  .btn-primary:active{transform:translateY(4px);box-shadow:0 2px 0 0 #b8402f;}
+
+  .btn-ghost{
+
+    text-decoration:none;font-weight:600;font-size:0.94rem;
+
+    border-bottom:2px solid var(--ink);padding-bottom:2px;
+
+  }
+
+
+
+  /* subject stickers - signature element */
+
+  .sticker-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px;}
+
+  .sticker{
+
+    font-family:'IBM Plex Mono',monospace;
+
+    font-size:0.74rem;
+
+    padding:7px 14px 7px 12px;
+
+    border-radius:100px;
+
+    border:1.5px solid var(--ink);
+
+    background:var(--paper-raise);
+
+    display:inline-flex;align-items:center;gap:6px;
+
+    transform:rotate(var(--r,-2deg));
+
+  }
+
+  .sticker:nth-child(2){--r:2deg;}
+
+  .sticker:nth-child(3){--r:-3deg;}
+
+  .sticker:nth-child(4){--r:1.5deg;}
+
+  .sticker:nth-child(5){--r:-1deg;}
+
+  .sticker .dot{width:7px;height:7px;border-radius:50%;background:var(--mint);}
+
+
+
+  /* hero booking card mock */
+
+  .booking-card{
+
+    background:var(--paper-raise);
+
+    border-radius:20px;
+
+    border:1px solid var(--line);
+
+    box-shadow:0 24px 50px -22px rgba(29,36,64,0.35);
+
+    padding:26px;
+
+    position:relative;
+
+  }
+
+  .booking-card::before{
+
+    content:"NEXT LESSON";
+
+    position:absolute;top:-13px;left:26px;
+
+    background:var(--gold);color:var(--ink);
+
+    font-family:'IBM Plex Mono',monospace;
+
+    font-size:0.66rem;letter-spacing:.1em;
+
+    padding:5px 12px;border-radius:100px;
+
+    font-weight:500;
+
+  }
+
+  .bc-row{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);}
+
+  .bc-row:last-child{border-bottom:none;}
+
+  .avatar{
+
+    width:42px;height:42px;border-radius:50%;flex:none;
+
+    display:flex;align-items:center;justify-content:center;
+
+    color:#fff;font-family:'Fraunces',serif;font-weight:600;font-size:0.95rem;
+
+  }
+
+  .bc-name{font-weight:600;font-size:0.95rem;}
+
+  .bc-sub{font-size:0.82rem;color:var(--ink-soft);}
+
+  .bc-time{margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:var(--ink-soft);text-align:right;}
+
+
+
+  /* SECTIONS */
+
+  section{padding:86px 0;}
+
+  .section-alt{background:var(--paper-raise);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+
+  .two-col{display:grid;grid-template-columns:0.85fr 1.15fr;gap:60px;align-items:start;}
+
+  @media(max-width:860px){.two-col{grid-template-columns:1fr;gap:30px;}}
+
+  .about-figures{display:flex;gap:30px;margin-top:28px;flex-wrap:wrap;}
+
+  .fig{font-family:'IBM Plex Mono',monospace;}
+
+  .fig .num{font-family:'Fraunces',serif;font-size:2.1rem;font-weight:600;color:var(--coral);display:block;}
+
+  .fig .lab{font-size:0.78rem;color:var(--ink-soft);}
+
+
+
+  /* service cards */
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px;}
+
+  @media(max-width:900px){.cards{grid-template-columns:1fr;}}
+
+  .card{
+
+    background:var(--paper-raise);
+
+    border:1px solid var(--line);
+
+    border-radius:18px;
+
+    padding:32px 28px;
+
+    position:relative;
+
+    overflow:hidden;
+
+  }
+
+  .card .num{
+
+    font-family:'IBM Plex Mono',monospace;
+
+    font-size:0.75rem;color:var(--ink-soft);
+
+    margin-bottom:18px;display:block;
+
+  }
+
+  .card h3{font-size:1.28rem;margin-bottom:0.5em;}
+
+  .card p{color:var(--ink-soft);font-size:0.95rem;margin-bottom:1.4em;}
+
+  .card a{font-weight:600;font-size:0.88rem;text-decoration:none;border-bottom:2px solid var(--ink);padding-bottom:1px;}
+
+  .card.accent{background:var(--ink);color:var(--paper);}
+
+  .card.accent .num, .card.accent p{color:rgba(239,242,237,0.7);}
+
+  .card.accent a{border-color:var(--gold);color:var(--gold);}
+
+
+
+  /* why choose */
+
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;border-top:1px solid var(--line);}
+
+  @media(max-width:860px){.why-grid{grid-template-columns:1fr;}}
+
+  .why-item{padding:30px 28px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);}
+
+  .why-item:last-child{border-right:none;}
+
+  @media(max-width:860px){.why-item{border-right:none;}}
+
+  .why-item h3{font-size:1.05rem;font-family:'Work Sans';font-weight:600;}
+
+  .why-item p{color:var(--ink-soft);font-size:0.92rem;margin:0;}
+
+
+
+  /* CTA */
+
+  .cta{
+
+    background:var(--ink);color:var(--paper);
+
+    border-radius:24px;
+
+    padding:64px 48px;
+
+    margin:0 32px;
+
+    text-align:center;
+
+    position:relative;
+
+  }
+
+  @media(max-width:1180px){.cta{margin:0 32px;}}
+
+  @media(max-width:640px){.cta{padding:44px 24px;}}
+
+  .cta h2{font-size:clamp(1.8rem,3.6vw,2.6rem);}
+
+  .cta p{color:rgba(239,242,237,0.75);max-width:44ch;margin:0 auto 1.8em;}
+
+  .cta .btn-primary{box-shadow:0 6px 0 0 #b8402f;}
+
+
+
+  footer{padding:70px 0 40px;}
+
+  .foot-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:40px;}
+
+  @media(max-width:760px){.foot-grid{grid-template-columns:1fr 1fr;}}
+
+  .foot-grid h4{
+
+    font-family:'IBM Plex Mono',monospace;
+
+    font-size:0.72rem;letter-spacing:.1em;text-transform:uppercase;
+
+    color:var(--ink-soft);margin-bottom:16px;
+
+  }
+
+  .foot-grid ul{list-style:none;margin:0;padding:0;}
+
+  .foot-grid li{margin-bottom:10px;font-size:0.92rem;}
+
+  .foot-grid a{text-decoration:none;}
+
+  .foot-grid a:hover{color:var(--coral);}
+
+  .foot-bottom{
+
+    margin-top:60px;padding-top:24px;border-top:1px solid var(--line);
+
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+
+    font-size:0.82rem;color:var(--ink-soft);
+
+  }
+
+  .foot-logo p{color:var(--ink-soft);font-size:0.92rem;max-width:32ch;}
+
+
+
+  @media (prefers-reduced-motion: reduce){
+
+    html{scroll-behavior:auto;}
+
+    *{transition:none !important;}
+
+  }
+
+</style>
+
+</head>
+
+<body>
+
+
+
+<header>
+
+  <nav class="wrap">
+
+    <a class="logo" href="#top">
+
+      <span class="logo-mark">KS</span>
+
+      Kerbside Scholars
+
+    </a>
+
+    <ul class="nav-links">
+
+      <li><a href="#about">About</a></li>
+
+      <li><a href="#services">Services</a></li>
+
+      <li><a href="#why">Why Us</a></li>
+
+      <li><a href="#contact">Contact</a></li>
+
+    </ul>
+
+    <a class="nav-cta" href="#contact">Book a Tutor</a>
+
+  </nav>
+
+</header>
+
+
+
+<div class="wrap" id="top">
+
+  <section class="hero" style="padding-top:60px;">
+
+    <div>
+
+      <span class="eyebrow">Online tutoring · South Africa</span>
+
+      <h1>Homework fights, <em>replaced</em><br>with steady progress.</h1>
+
+      <p class="lede">One-on-one online lessons across NSC, IEB and Cambridge curricula — plus exam readers and scribes in Cape Town, Gauteng, KZN and Gqeberha. Matched to a real tutor, not a queue.</p>
+
+      <div class="btn-row">
+
+        <a class="btn-primary" href="#contact">Book a tutor</a>
+
+        <a class="btn-ghost" href="#services">See how it works ↓</a>
